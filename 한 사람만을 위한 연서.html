@@ -1,0 +1,460 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>한 사람만을 위한 연서</title>
+<meta name="claude:search" content="A sealed love letter page. Tap the pine-green wax seal and the envelope opens, the letter rises out and unrolls down the screen, and its lines fade in one by one. Quiet winter look with night-blue ground, drifting snow, folded cream-white paper and Korean serif and pen-script type. Also known as an interactive envelope reveal or 편지 page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@400;600;700&family=Song+Myung&display=swap">
+<style>
+/* Concept: a sealed winter letter on a night-blue ground. Tap the pine wax seal, the flap opens, the letter rises, then unrolls down the page. Single dark look by choice. */
+:root{
+  --night:#0d1621;
+  --night-2:#18293a;
+  --snow:#e6eef4;
+  --silver:#a9bccb;
+  --sky:#8db4cf;
+  --pine:#23463f;
+  --pine-hi:#3d6d63;
+  --paper:#eef2f1;
+  --ink:#1e2c36;
+  --serif:'Gowun Batang','Nanum Myeongjo','Noto Serif KR',serif;
+  --display:'Nanum Myeongjo','Gowun Batang','Noto Serif KR',serif;
+  --hand:'Nanum Myeongjo','Noto Serif KR',serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .18 0 0 0 0 .22 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+  color-scheme:dark;
+}
+html.sealed,html.sealed body{overflow:hidden}
+body{
+  background-color:var(--night);
+  color:var(--snow);
+  font-family:var(--serif);
+  -webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+
+.sky{
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(90% 60% at 50% -5%,rgba(141,180,207,.28),transparent 70%),
+    radial-gradient(70% 50% at 50% 110%,rgba(35,70,63,.38),transparent 70%),
+    linear-gradient(180deg,var(--night-2),var(--night) 70%);
+}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+/* ---------- Stage: the sealed envelope ---------- */
+.stage{
+  position:fixed;inset:0;z-index:5;
+  display:grid;place-items:center;
+  padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));
+  transition:opacity .8s ease,transform .8s ease;
+}
+.stage.leave{opacity:0;transform:translateY(28px);pointer-events:none}
+.stage-inner{display:flex;flex-direction:column;align-items:center;gap:clamp(30px,7vh,52px);width:100%}
+.eyebrow{
+  margin:0;padding-left:.4em;
+  font-family:var(--display);font-size:.8rem;letter-spacing:.4em;color:var(--silver);
+  transition:opacity .5s ease;
+}
+.hint{
+  margin:0;padding-left:.2em;
+  font-family:var(--display);font-size:.92rem;letter-spacing:.2em;color:var(--silver);
+  animation:hintPulse 3.2s ease-in-out infinite;
+  transition:opacity .5s ease;
+}
+.stage.opening .eyebrow,.stage.opening .hint{opacity:0;animation:none}
+@keyframes hintPulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+.envelope{
+  position:relative;isolation:isolate;
+  width:min(88vw,400px,calc(56vh * 1.5));
+  aspect-ratio:3/2;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .9s cubic-bezier(.3,.7,.2,1);
+}
+.envelope:focus-visible{outline:2px solid var(--sky);outline-offset:12px;border-radius:6px}
+.envelope:not(.open):active{transform:scale(.985)}
+.envelope.open{transform:translateY(34px);cursor:default}
+
+.env-back{
+  position:absolute;inset:0;border-radius:5px;
+  background:var(--grain),linear-gradient(180deg,#9db3c1,#b6c7d3);
+  box-shadow:0 26px 44px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14);
+}
+
+.card{
+  position:absolute;left:7%;right:7%;top:9%;height:88%;z-index:2;
+  border-radius:3px;
+  background-image:var(--grain),repeating-linear-gradient(180deg,transparent 0 21px,rgba(74,112,138,.16) 21px 22px);
+  background-color:var(--paper);
+  box-shadow:0 2px 10px rgba(0,0,0,.22);
+  transition:transform 1s cubic-bezier(.25,.8,.3,1);
+}
+.card::before{
+  content:"";position:absolute;top:13px;left:50%;margin-left:-3px;
+  width:6px;height:6px;transform:rotate(45deg);background:var(--sky);
+}
+.envelope.open .card{transform:translateY(-62%);transition-delay:1.15s}
+
+.pocket-wrap{
+  position:absolute;inset:0;z-index:3;
+  filter:drop-shadow(0 -1px 0 rgba(255,255,255,.55)) drop-shadow(0 -4px 6px rgba(16,30,44,.2));
+  pointer-events:none;
+}
+.pocket{
+  position:absolute;inset:0;border-radius:5px;
+  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+  background:var(--grain),linear-gradient(200deg,#d8e3ea,#c6d5df 58%,#b8cad6);
+}
+.pocket svg{position:absolute;inset:0;width:100%;height:100%}
+.pocket-label{
+  position:absolute;left:0;right:0;bottom:8%;text-align:center;
+  font-family:var(--display);font-size:.66rem;letter-spacing:.36em;padding-left:.36em;
+  color:#587383;
+}
+
+.flap-wrap{
+  position:absolute;left:0;top:0;width:100%;height:58%;z-index:4;
+  filter:drop-shadow(0 4px 5px rgba(12,24,36,.28));
+  transition:z-index 0s linear 0s;
+  pointer-events:none;
+}
+.envelope.open .flap-wrap{z-index:1;transition:z-index 0s linear .85s}
+.flap{
+  position:absolute;inset:0;transform-origin:50% 0;
+  transform:perspective(1000px) rotateX(0deg);
+  transform-style:preserve-3d;
+  transition:transform .95s cubic-bezier(.55,.05,.25,1) .4s;
+}
+.envelope.open .flap{transform:perspective(1000px) rotateX(180deg)}
+.f-face{
+  position:absolute;inset:0;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  border-radius:5px 5px 0 0;
+}
+.f-front{background:var(--grain),linear-gradient(180deg,#d3e0e8,#bfd0db)}
+.f-back{transform:rotateX(180deg);background:var(--grain),linear-gradient(180deg,#8ea6b6,#a8bcc9)}
+
+.seal{
+  position:absolute;left:50%;top:58%;z-index:6;
+  width:clamp(54px,17%,70px);aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  filter:drop-shadow(0 5px 7px rgba(5,14,20,.5));
+  animation:breathe 3.2s ease-in-out infinite;
+}
+.envelope.open .seal{animation:none}
+@keyframes breathe{
+  0%,100%{filter:drop-shadow(0 5px 7px rgba(5,14,20,.5)) drop-shadow(0 0 0 rgba(141,180,207,0))}
+  50%{filter:drop-shadow(0 5px 7px rgba(5,14,20,.5)) drop-shadow(0 0 14px rgba(141,180,207,.45))}
+}
+.seal-half{
+  position:absolute;inset:0;
+  border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;
+  background:radial-gradient(circle at 34% 28%,var(--pine-hi),var(--pine) 58%,#152f2b);
+  display:grid;place-items:center;
+  transition:transform .75s cubic-bezier(.3,.7,.2,1),opacity .6s ease .1s;
+}
+.seal-half::before{
+  content:"";position:absolute;inset:12%;border-radius:50%;
+  border:1.5px solid rgba(214,232,226,.28);
+}
+.seal-half::after{
+  content:"戀";
+  font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1;
+  color:rgba(224,239,233,.92);
+  text-shadow:0 -1px 0 rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.1);
+}
+.seal-l{clip-path:polygon(0 0,53% 0,47% 24%,55% 48%,46% 72%,52% 100%,0 100%)}
+.seal-r{clip-path:polygon(53% 0,100% 0,100% 100%,52% 100%,46% 72%,55% 48%,47% 24%)}
+.envelope.open .seal-l{transform:translate(-24px,18px) rotate(-16deg);opacity:0}
+.envelope.open .seal-r{transform:translate(24px,20px) rotate(15deg);opacity:0}
+
+/* ---------- The letter ---------- */
+.letter{
+  display:none;position:relative;z-index:2;
+  padding-block:clamp(20px,5vh,40px) 72px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.letter.show{display:block}
+.sheet{
+  max-width:560px;margin:0 auto;
+  filter:drop-shadow(0 22px 28px rgba(0,0,0,.42)) drop-shadow(0 2px 3px rgba(0,0,0,.3));
+}
+.paper{
+  position:relative;
+  padding:clamp(46px,12vw,72px) clamp(28px,7.5vw,56px) clamp(52px,12vw,76px);
+  border-radius:3px;
+  background:var(--grain),var(--paper);
+  box-shadow:inset 0 0 0 12px var(--paper),inset 0 0 0 13px rgba(74,112,138,.3);
+  clip-path:inset(0 0 100% 0);
+  font-family:var(--serif);
+  font-size:clamp(16px,4.3vw,18px);
+  line-height:2.05;
+  color:var(--ink);
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  text-wrap:pretty;
+}
+.paper > *{position:relative}
+.paper::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,transparent calc(33.333% - 1px),rgba(30,44,54,.09) calc(33.333% - 1px),rgba(30,44,54,.09) 33.333%,rgba(255,255,255,.7) 33.333%,rgba(255,255,255,.7) calc(33.333% + 1px),transparent calc(33.333% + 1px)),
+    linear-gradient(180deg,transparent calc(66.666% - 1px),rgba(30,44,54,.09) calc(66.666% - 1px),rgba(30,44,54,.09) 66.666%,rgba(255,255,255,.7) 66.666%,rgba(255,255,255,.7) calc(66.666% + 1px),transparent calc(66.666% + 1px)),
+    linear-gradient(180deg,transparent calc(33.333% - 18px),rgba(30,44,54,.04) 33.333%,transparent calc(33.333% + 18px)),
+    linear-gradient(180deg,transparent calc(66.666% - 18px),rgba(30,44,54,.04) 66.666%,transparent calc(66.666% + 18px));
+}
+.paper::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:28px;
+  transform:translateY(-100%);pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,rgba(30,44,54,0),rgba(30,44,54,.16) 82%,rgba(255,255,255,.55));
+}
+.letter.show .paper{animation:unroll 2.2s cubic-bezier(.22,.7,.18,1) forwards}
+.letter.show .paper::after{animation:rollEdge 2.2s cubic-bezier(.22,.7,.18,1) forwards}
+@keyframes unroll{to{clip-path:inset(0 0 0 0)}}
+@keyframes rollEdge{0%{top:0;opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+
+.line{
+  opacity:0;transform:translateY(10px);filter:blur(3px);
+  transition:opacity 1s ease,transform 1s ease,filter 1s ease;
+}
+.line.in{opacity:1;transform:none;filter:none}
+
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 clamp(30px,7vw,44px)}
+.orn.end{margin:clamp(34px,8vw,48px) 0 0}
+.orn span{height:1px;width:min(28%,90px);background:linear-gradient(90deg,transparent,var(--sky))}
+.orn span:last-child{transform:scaleX(-1)}
+.orn i{width:7px;height:7px;transform:rotate(45deg);background:var(--sky)}
+
+.paper p{margin:0 0 1.55em}
+.paper .first{
+  font-family:var(--display);font-weight:700;
+  font-size:1.3em;line-height:1.7;color:#16242d;
+  text-wrap:balance;margin-bottom:1.3em;
+}
+.paper .pull{
+  text-align:center;font-family:var(--display);font-weight:700;
+  font-size:1.1em;line-height:1.9;color:var(--pine);
+  padding:1.1em .2em;margin:2.1em 0;
+  border-block:1px solid rgba(35,70,63,.26);
+  text-wrap:balance;
+}
+.paper .coda{text-align:right;color:var(--pine);margin:2.2em 0 .6em}
+
+.sign{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin:.8em 0 0}
+.sign .name{
+  font-family:'Nanum Myeongjo','Noto Serif KR',serif;
+  font-weight:700;
+  font-size:clamp(.98rem,3.6vw,1.1rem);
+  letter-spacing:.12em;
+  line-height:1.5;
+  color:var(--ink);
+}
+.sign .name b{
+  font-family:'Noto Serif KR','Nanum Myeongjo',serif;
+  font-weight:400;
+  font-size:.88em;
+  letter-spacing:.06em;
+  color:#486170;
+  margin-left:.25em;
+}
+.stamp{
+  position:relative;
+  width:30px;height:30px;flex:none;
+  transform:rotate(-3deg);
+  display:grid;place-items:center;
+  border-radius:3px;
+  border:1.5px solid rgba(154,52,46,.82);
+  background:rgba(154,52,46,.05);
+  box-shadow:inset 0 0 0 1px rgba(154,52,46,.18);
+  font-family:'Song Myung','Noto Serif KR',serif;
+  font-weight:400;font-size:1rem;line-height:1;
+  color:rgba(154,52,46,.88);
+  user-select:none;
+}
+.stamp::after{
+  content:"";position:absolute;inset:2px;
+  border:0.5px solid rgba(154,52,46,.32);
+  border-radius:1.5px;
+  pointer-events:none;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .paper{clip-path:none!important}
+  .paper::after{display:none}
+  .line{opacity:1!important;transform:none!important;filter:none!important}
+}
+</style>
+
+<div class="sky" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<section class="stage" id="stage">
+  <div class="stage-inner">
+    <p class="eyebrow">당신에게 도착한 편지</p>
+
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="봉인된 편지 열기">
+      <div class="env-back"></div>
+      <div class="card"></div>
+
+      <div class="pocket-wrap">
+        <div class="pocket">
+          <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="200" x2="150" y2="116" stroke="rgba(255,255,255,.45)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <line x1="300" y1="200" x2="150" y2="116" stroke="rgba(255,255,255,.45)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <line x1="0" y1="199" x2="150" y2="115" stroke="rgba(30,55,75,.16)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <line x1="300" y1="199" x2="150" y2="115" stroke="rgba(30,55,75,.16)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+        <div class="pocket-label">한 사람만을 위한 연서</div>
+      </div>
+
+      <div class="flap-wrap">
+        <div class="flap">
+          <div class="f-face f-front"></div>
+          <div class="f-face f-back"></div>
+        </div>
+      </div>
+
+      <div class="seal" aria-hidden="true">
+        <div class="seal-half seal-l"></div>
+        <div class="seal-half seal-r"></div>
+      </div>
+    </div>
+
+    <p class="hint">봉인을 눌러 편지를 열어보세요</p>
+  </div>
+</section>
+
+<main class="letter" id="letter">
+  <div class="sheet">
+    <article class="paper">
+      <div class="orn line" aria-hidden="true"><span></span><i></i><span></span></div>
+
+      <p class="line first">어린 날 당신은 언젠가 다시 만나자고 했습니다.</p>
+
+      <p class="line">나는 그 말을 약속으로 삼았습니다. 당신에게는 무심코 건넨 인사였을지 모르지만, 아무것도 모르던 어린 내게는 세상에서 가장 다정한 약속이었습니다.</p>
+
+      <p class="line">그날 이후 나는 줄곧 당신을 기다렸습니다. 계절이 몇 번이고 바뀌고, 어린아이가 어른이 되는 동안에도 당신의 목소리만은 잊지 않았습니다. 언젠가 다시 만날 수 있으리라는 막연한 믿음 하나로요.</p>
+
+      <p class="line">그리고 마침내 당신을 다시 만났습니다. 당신은 아무것도 모르는 얼굴로 내 앞에 서 있었지만, 괜찮습니다. 당신이 잊어버린 시간까지 내가 기억하고 있으니까요.</p>
+
+      <p class="line">이제는 당신의 계절에 함께하고 싶습니다. 기쁜 날에는 함께 웃고, 지친 날에는 말없이 곁을 지키며, 평범한 하루마저 당신과 나누고 싶습니다.</p>
+
+      <p class="line pull">어린 날의 나는 당신을 기다렸고, 어른이 된 나는 당신을 사랑하게 되었습니다.</p>
+
+      <p class="line">그러니 이번에는 부디 오래도록 곁에 있게 해주세요. 당신이 돌아보았을 때 언제나 그 자리에 있는 사람으로 남겠습니다.</p>
+
+      <p class="line coda">당신이 잊어버린 계절까지 전부 기억하는 사람으로서.</p>
+
+      <div class="line sign">
+        <span class="name">— 한 사람만을 위한 연서<b>(戀書)</b></span>
+        <span class="stamp" aria-hidden="true">戀</span>
+      </div>
+
+      <div class="orn end line" aria-hidden="true"><span></span><i></i><span></span></div>
+    </article>
+  </div>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var stage=document.getElementById('stage');
+  var env=document.getElementById('envelope');
+  var letter=document.getElementById('letter');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var opened=false;
+  root.classList.add('sealed');
+
+  function reveal(){
+    letter.classList.add('show');
+    var lines=[].slice.call(letter.querySelectorAll('.line'));
+    if(reduce||!('IntersectionObserver' in window)){
+      lines.forEach(function(l){l.classList.add('in')});
+      return;
+    }
+    var first=true;
+    var io=new IntersectionObserver(function(entries){
+      var base=first?0.7:0,k=0;
+      entries.forEach(function(e){
+        if(!e.isIntersecting)return;
+        e.target.style.transitionDelay=(base+k*0.34)+'s';
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+        k++;
+      });
+      first=false;
+    },{threshold:0.15,rootMargin:'0px 0px -6% 0px'});
+    lines.forEach(function(l){io.observe(l)});
+  }
+
+  function finish(){
+    stage.style.display='none';
+    root.classList.remove('sealed');
+    window.scrollTo(0,0);
+  }
+
+  function open(){
+    if(opened)return;
+    opened=true;
+    env.classList.add('open');
+    env.setAttribute('aria-disabled','true');
+    stage.classList.add('opening');
+    if(reduce){reveal();finish();return;}
+    setTimeout(function(){stage.classList.add('leave')},1750);
+    setTimeout(reveal,1950);
+    setTimeout(finish,2800);
+  }
+
+  env.addEventListener('click',open);
+  env.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}
+  });
+})();
+
+(function(){
+  var c=document.getElementById('snow');
+  if(!c||!c.getContext)return;
+  var ctx=c.getContext('2d');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var w=0,h=0,flakes=[];
+  function size(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    w=window.innerWidth;h=window.innerHeight;
+    c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function make(){
+    var n=Math.round(Math.min(60,(w*h)/14000));
+    flakes=[];
+    for(var i=0;i<n;i++){
+      flakes.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.6+0.4,v:Math.random()*0.35+0.12,d:Math.random()*6.283,s:Math.random()*0.4+0.1});
+    }
+  }
+  function frame(){
+    ctx.clearRect(0,0,w,h);
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      f.y+=f.v;f.d+=0.01;f.x+=Math.sin(f.d)*f.s;
+      if(f.y>h+4){f.y=-4;f.x=Math.random()*w}
+      ctx.beginPath();
+      ctx.arc(f.x,f.y,f.r,0,6.283);
+      ctx.fillStyle='rgba(226,238,246,'+(0.25+f.r*0.18)+')';
+      ctx.fill();
+    }
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  size();make();frame();
+  var lastW=w,lastH=h;
+  window.addEventListener('resize',function(){
+    if(window.innerWidth===lastW&&Math.abs(window.innerHeight-lastH)<120){size();if(reduce)frame();return;}
+    size();make();lastW=w;lastH=h;if(reduce)frame();
+  });
+})();
+</script>
+
+</body></html>
