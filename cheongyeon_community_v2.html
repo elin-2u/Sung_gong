@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>청연 시그널 공식 앱</title>
+  <style>
+    :root {
+      --bg-outside: #e9ecef;
+      --app-bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --primary: #3b5bdb;
+      --primary-soft: #edf2ff;
+      --accent-red: #e03131;
+      --accent-red-soft: #fff5f5;
+      --text-main: #212529;
+      --text-sub: #495057;
+      --text-muted: #868e96;
+      --border: #e9ecef;
+      --divider: #f1f3f5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', sans-serif;
+      background-color: var(--bg-outside);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Mobile App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--app-bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.08);
+    }
+
+    /* App Header */
+    .app-header {
+      background: var(--card-bg);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .app-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #1c2541;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text-main);
+    }
+
+    .server-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-red);
+      background: var(--accent-red-soft);
+      border: 1px solid #ffc9c9;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    /* Top Category Filter Bar */
+    .top-tabs {
+      background: var(--card-bg);
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+    }
+
+    .top-tab {
+      flex: 1;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 12px 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .top-tab.active {
+      color: var(--text-main);
+      border-bottom-color: var(--text-main);
+    }
+
+    /* Content Area */
+    .app-content {
+      flex: 1;
+      padding-bottom: 72px;
+    }
+
+    /* Notice Pin Bar */
+    .notice-pin {
+      background: var(--card-bg);
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .notice-pin:active {
+      background: var(--divider);
+    }
+
+    .pin-tag {
+      background: var(--accent-red);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .pin-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Feed List */
+    .feed-list {
+      margin-top: 8px;
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feed-item {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--divider);
+      cursor: pointer;
+    }
+
+    .feed-item:last-child {
+      border-bottom: none;
+    }
+
+    .feed-item:active {
+      background: #f8f9fa;
+    }
+
+    .feed-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    .feed-cat.notice {
+      color: var(--accent-red);
+    }
+
+    .feed-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .feed-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .feed-stats {
+      display: flex;
+      gap: 10px;
+    }
+
+    .feed-stats span.cmt {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Post Detail Screen */
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .detail-nav {
+      background: var(--card-bg);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .detail-article {
+      background: var(--card-bg);
+      padding: 20px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.4;
+      margin: 6px 0 10px;
+    }
+
+    .detail-author-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--divider);
+      margin-bottom: 16px;
+    }
+
+    .detail-content {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--text-main);
+      white-space: pre-line;
+      min-height: 100px;
+    }
+
+    /* Comments */
+    .comment-section {
+      background: var(--card-bg);
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      padding: 16px 18px;
+    }
+
+    .comment-head {
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .comment-row {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .comment-row:last-child {
+      border-bottom: none;
+    }
+
+    .c-nick {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .c-time {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    .c-body {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* My Page Screen */
+    .mypage-wrap {
+      padding: 16px;
+    }
+
+    .profile-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .profile-name {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .session-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .profile-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--app-bg);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+    }
+
+    .info-k {
+      color: var(--text-muted);
+    }
+
+    .info-v {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    /* Menu List in My Page */
+    .menu-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .menu-head {
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      border-bottom: 1px solid var(--divider);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .inquiry-item {
+      padding: 16px;
+    }
+
+    .inq-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .status-badge-done {
+      background: #2b8a3e;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .inq-date {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .inq-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .inq-q-box {
+      background: var(--app-bg);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .inq-a-box {
+      background: var(--primary-soft);
+      border: 1px solid #dbe4ff;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    .inq-a-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      height: 58px;
+      z-index: 60;
+    }
+
+    .nav-item {
+      flex: 1;
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .dot-badge {
+      position: absolute;
+      top: 7px;
+      right: 32%;
+      width: 7px;
+      height: 7px;
+      background: var(--accent-red);
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- App Top Bar -->
+    <header class="app-header">
+      <div class="app-title-wrap" onclick="showTab('all')" style="cursor:pointer;">
+        <div class="app-icon">청연</div>
+        <span class="app-title">청연 시그널 라운지</span>
+      </div>
+      <span class="server-badge">서버 점검 4일째</span>
+    </header>
+
+    <!-- Top Category Bar (Visible on Board Views) -->
+    <nav class="top-tabs" id="board-tabs">
+      <button class="top-tab active" id="tab-all" onclick="showTab('all')">전체</button>
+      <button class="top-tab" id="tab-notice" onclick="showTab('notice')">공지사항</button>
+      <button class="top-tab" id="tab-free" onclick="showTab('free')">자유게시판</button>
+    </nav>
+
+    <main class="app-content">
+      <!-- SCREEN 1: BOARD LIST -->
+      <section id="screen-list" class="screen active">
+        <div class="notice-pin" onclick="openPost(1)">
+          <span class="pin-tag">공지</span>
+          <span class="pin-text">[점검] 장기 서버 점검 7차 연장 안내 (완료 시점 미정)</span>
+        </div>
+
+        <div class="feed-list" id="feed-container"></div>
+      </section>
+
+      <!-- SCREEN 2: POST DETAIL -->
+      <section id="screen-detail" class="screen">
+        <div class="detail-nav">
+          <button class="back-btn" onclick="backToList()">← 목록</button>
+        </div>
+        <article class="detail-article">
+          <span class="feed-cat" id="d-cat">분류</span>
+          <h1 class="detail-title" id="d-title">제목</h1>
+          <div class="detail-author-row">
+            <span id="d-author">작성자</span>
+            <span id="d-meta">시간 · 조회수</span>
+          </div>
+          <div class="detail-content" id="d-body">본문</div>
+        </article>
+        <div class="comment-section">
+          <div class="comment-head">댓글 <span id="d-cmt-count">0</span></div>
+          <div id="d-cmt-list"></div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: MY PAGE (1:1 INQUIRY) -->
+      <section id="screen-mypage" class="screen">
+        <div class="mypage-wrap">
+          <div class="profile-box">
+            <div class="profile-top">
+              <span class="profile-name">{{user}} 님</span>
+              <span class="session-pill">인게임 단독 잔류 중</span>
+            </div>
+            <div class="profile-info-grid">
+              <div>
+                <div class="info-k">현재 상태</div>
+                <div class="info-v" style="color:var(--accent-red);">로그아웃 불가 (단독 버그)</div>
+              </div>
+              <div>
+                <div class="info-k">전담 가이드 NPC</div>
+                <div class="info-v">집사 시온</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <div class="menu-head">
+              <span>1:1 문의 내역</span>
+              <span style="font-size:0.76rem; color:var(--primary);">답변 완료 1건</span>
+            </div>
+
+            <div class="inquiry-item">
+              <div class="inq-status-row">
+                <span class="status-badge-done">답변 완료</span>
+                <span class="inq-date">방금 전</span>
+              </div>
+              <div class="inq-title">로그아웃이 안 돼요</div>
+
+              <div class="inq-q-box">
+                <strong>[문의 내용]</strong><br />
+                서버 점검 시작할 때 혼자 안 튕기고 남았는데 메뉴에 로그아웃 버튼이 아예 안 눌려요;;<br />
+                심지어 기본 NPC인 집사 시온이 버그 알림 뜨자마자 갑자기 정색하면서 한숨 쉬고 시계만 보는데 어떡해요? 언제 고쳐주나요?
+              </div>
+
+              <div class="inq-a-box">
+                <div class="inq-a-title">
+                  <span>🎧 고객센터 답변</span>
+                  <span>운영팀</span>
+                </div>
+                안녕하세요 고객님, 《청연 시그널》 고객센터입니다.<br /><br />
+                확인 결과 고객님은 서버 점검 직전 세션이 고정되어 <strong>유일하게 로그아웃 불가 버그가 발생한 상태</strong>입니다.<br /><br />
+                현재 서버 점검이 며칠째 이어지고 있어, <strong>개발진이 버그를 고치는 시간보다 고객님이 게임 엔딩을 보시는 시간이 훨씬 빠를 것</strong>으로 예상됩니다. (현실 1일 = 게임 속 1년)<br /><br />
+                따라서 패치를 기다리시기보다 메인 공략 대상(서도윤·차태하·강시우·한이준) 중 한 명과 <strong>정식 엔딩을 달성해 자동 로그아웃</strong>하시는 것을 권장드립니다. 네, 엔딩 보세요^^ 파이팅!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom App Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" id="bnav-board" onclick="showTab('all')">
+        <span class="nav-icon">📋</span>
+        <span>커뮤니티</span>
+      </button>
+      <button class="nav-item" id="bnav-notice" onclick="showTab('notice')">
+        <span class="nav-icon">📢</span>
+        <span>공지사항</span>
+      </button>
+      <button class="nav-item" id="bnav-mypage" onclick="openMyPage()">
+        <span class="dot-badge"></span>
+        <span class="nav-icon">👤</span>
+        <span>마이페이지</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const posts = [
+      {
+        id: 1,
+        type: 'notice',
+        cat: '공지사항',
+        isNotice: true,
+        title: '[점검] 장기 서버 점검 7차 연장 안내 (완료 시점 미정)',
+        author: 'GM청연',
+        time: '15분 전',
+        views: 14200,
+        body: `안녕하세요, 《청연 시그널》 운영팀입니다.
+
+서버 안정화 및 접속 오류 해결을 위한 서버 점검이 부득이하게 며칠간 추가 연장되었습니다.
+
+■ 점검 일시: 4일째 진행 중 ~ 종료 시점 미정
+■ 점검 영향: 점검 중에는 외부에서 게임 접속(로그인)이 불가능합니다.
+
+최대한 빠르게 정상화할 수 있도록 노력하겠습니다. 이용에 불편을 드려 죄송합니다.`,
+        comments: [
+          { nick: '청연대생', time: '12분 전', text: '아니 서버 점검을 몇 번을 하는 거냐고ㅋㅋㅋ 4일 내내 점검만 하네 망겜' },
+          { nick: '태하맘', time: '8분 전', text: '차태하 농구부 이벤트 보려고 연차 썼는데 로그인도 못 해보고 날림;;' },
+          { nick: '이준피아노', time: '3분 전', text: '진짜 서버 터졌냐? 아예 완료 시점 미정으로 박아놨네ㅋㅋㅋ' }
+        ]
+      },
+      {
+        id: 2,
+        type: 'free',
+        cat: '자유게시판',
+        isNotice: false,
+        title: '야 서버 또 터졌냐?? 점검을 몇 번을 하는 거임 진짜 망겜ㅋㅋ',
+        author: '분노의유저',
+        time: '2분 전',
+        views: 412,
+        body: `어제부터 임시점검 하더니 이제는 며칠 내내 서버 닫아놓고 열지를 않네ㅋㅋㅋ
+로그인 버튼 누르면 서버 점검 중이라고만 뜨는데 지금 접속돼 있는 사람은 아예 없지??
+내 주말 돌려내라 운영진아!!`,
+        comments: [
+          { nick: '도윤부회장', time: '1분 전', text: '접속자 0명일걸? 로그인 서버 아예 내려갔던데ㅋㅋ' },
+          { nick: '미연시중독', time: '방금 전', text: '현실 1일이 게임 1년이라면서 정작 현실에서 4일째 로그인을 못 함ㅋㅋㅋ' }
+        ]
+      },
+      {
+        id: 3,
+        type: 'free',
+        cat: '자유게시판',
+        isNotice: false,
+        title: '서버 점검 며칠 내내 한다는데 기다리다 현기증 난다',
+        author: '시우작업실',
+        time: '11분 전',
+        views: 289,
+        body: `강시우 호감도 이벤트 딱 직전에 점검 걸려서 강제 종료당한 뒤로 4일째 못 들어가는 중...
+공지 보니까 언제 열릴지도 모른다는데 진짜 고칠 능력은 있는 거냐?`,
+        comments: [
+          { nick: '학식먹자', time: '6분 전', text: '고객센터 문의 넣어봤자 지금 점검 중이라 매크로 답변만 온다던데ㅋㅋ' }
+        ]
+      },
+      {
+        id: 4,
+        type: 'free',
+        cat: '자유게시판',
+        isNotice: false,
+        title: '근데 거점에 있는 기본 집사 NPC(시온) 말투 원래 로봇 같지?',
+        author: '홍차한잔',
+        time: '28분 전',
+        views: 634,
+        body: `점검 전에 잠깐 했을 때 느낀 건데,
+기본 가이드 NPC로 나오는 집사 시온 있잖아.
+키 189에 남색 머리랑 집사복 모델링은 남주들 뺨치게 잘 뽑아놓고,
+대사는 완전 매뉴얼대로 상냥하게 정해진 말만 해서 좀 아쉽더라.
+그냥 평범한 시스템 안내 AI 느낌?`,
+        comments: [
+          { nick: '청연뉴비', time: '20분 전', text: '맞아ㅋㅋㅋ 얼굴은 완전 냉미남인데 유저한테는 세상 깍듯하고 친절한 기본 집사 NPC잖아' },
+          { nick: '서도윤외길', time: '14분 전', text: '어차피 시온은 비공략 가이드 NPC니까 개발진이 대사 몇 개 안 넣어놨을 듯ㅋㅋ' }
+        ]
+      },
+      {
+        id: 5,
+        type: 'free',
+        cat: '자유게시판',
+        isNotice: false,
+        title: '점검 끝나면 다들 4명 중에 누구부터 공략할 거임?',
+        author: '선택장애',
+        time: '45분 전',
+        views: 810,
+        body: `1. 서도윤 (경영학과 3학년 / 총학 부회장)
+2. 차태하 (체육교육학과 3학년 / 농구부 에이스)
+3. 강시우 (시각디자인학과 2학년)
+4. 한이준 (음악과 피아노 전공 3학년)
+
+일단 서버부터 열려야 들어가서 얼굴을 보든 말든 할 텐데 언제 열리냐고ㅠㅠ`,
+        comments: [
+          { nick: '농구공', time: '30분 전', text: '난 무조건 차태하!! 근데 서버가 열려야 만나러 가지 망겜아ㅠㅠ' }
+        ]
+      }
+    ];
+
+    let activeCategory = 'all';
+
+    function renderFeed() {
+      const container = document.getElementById('feed-container');
+      container.innerHTML = '';
+
+      const list = posts.filter(p => {
+        if (activeCategory === 'all') return true;
+        return p.type === activeCategory;
+      });
+
+      list.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'feed-item';
+        div.onclick = () => openPost(p.id);
+        div.innerHTML = `
+          <span class="feed-cat ${p.isNotice ? 'notice' : ''}">${p.cat}</span>
+          <div class="feed-title">${p.title}</div>
+          <div class="feed-meta">
+            <span>${p.author} · ${p.time}</span>
+            <div class="feed-stats">
+              <span>조회 ${p.views.toLocaleString()}</span>
+              <span class="cmt">댓글 ${p.comments.length}</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function showTab(cat) {
+      activeCategory = cat;
+      document.getElementById('board-tabs').style.display = 'flex';
+
+      document.querySelectorAll('.top-tab').forEach(t => t.classList.remove('active'));
+      const topTab = document.getElementById('tab-' + cat);
+      if (topTab) topTab.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if (cat === 'notice') {
+        document.getElementById('bnav-notice').classList.add('active');
+      } else {
+        document.getElementById('bnav-board').classList.add('active');
+      }
+
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-list').classList.add('active');
+      renderFeed();
+      window.scrollTo(0, 0);
+    }
+
+    function openPost(id) {
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+      post.views += 1;
+
+      document.getElementById('board-tabs').style.display = 'none';
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-detail').classList.add('active');
+
+      const catEl = document.getElementById('d-cat');
+      catEl.textContent = post.cat;
+      catEl.className = 'feed-cat' + (post.isNotice ? ' notice' : '');
+
+      document.getElementById('d-title').textContent = post.title;
+      document.getElementById('d-author').textContent = post.author;
+      document.getElementById('d-meta').textContent = `${post.time} · 조회 ${post.views.toLocaleString()}`;
+      document.getElementById('d-body').textContent = post.body;
+      document.getElementById('d-cmt-count').textContent = post.comments.length;
+
+      const cmtList = document.getElementById('d-cmt-list');
+      cmtList.innerHTML = '';
+      post.comments.forEach(c => {
+        const row = document.createElement('div');
+        row.className = 'comment-row';
+        row.innerHTML = `
+          <div class="c-nick"><span>${c.nick}</span><span class="c-time">${c.time}</span></div>
+          <div class="c-body">${c.text}</div>
+        `;
+        cmtList.appendChild(row);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function backToList() {
+      showTab(activeCategory);
+    }
+
+    function openMyPage() {
+      document.getElementById('board-tabs').style.display = 'none';
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('bnav-mypage').classList.add('active');
+
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-mypage').classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    renderFeed();
+  </script>
+</body>
+</html>
